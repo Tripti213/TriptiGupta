@@ -21,7 +21,7 @@ export default defineConfig(async ({ command }) => {
   // Only needed for production builds (generates the deployable server bundle).
   if (command === "build") {
     const { nitro } = await import("nitro/vite");
-    plugins.push(nitro({ preset: "cloudflare-module" }));
+    plugins.push(nitro({ preset: "vercel" }));
   }
 
   plugins.push(viteReact());
