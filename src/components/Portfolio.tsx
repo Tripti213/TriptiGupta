@@ -1,12 +1,27 @@
 import { useState, useEffect, type ReactNode, type FormEvent } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import triptiPhoto from "@/assets/tripti.jpg";
-import projectWater from "@/assets/project-water.png";
+import triptiPhoto from "@/assets/tripti.webp";
+import projectGharbill from "@/assets/project-gharbill.webp";
+import projectCopilot from "@/assets/project-research-copilot.webp";
 import projectCollabix from "@/assets/project-collabix.png";
-import projectQmedix from "@/assets/project-qmedix.png";
+import {
+  Award,
+  Star,
+  Trophy,
+  Medal,
+  ArrowRight,
+  Download,
+  Braces,
+  Server,
+  Monitor,
+  Database,
+  Sparkles,
+  Cpu,
+} from "lucide-react";
+import type { IconType } from "react-icons";
+import { FaJava, FaLinkedin } from "react-icons/fa";
+import * as Si from "react-icons/si";
 import HeroShape from "@/components/HeroShape";
-import FloatingIcons from "@/components/FloatingIcons";
-import { Award, Star, Trophy, Medal } from "lucide-react";
 import LaptopMockup from "@/components/LaptopMockup";
 
 const BADGE_ICONS = { award: Award, star: Star, trophy: Trophy, medal: Medal };
@@ -36,124 +51,107 @@ const PROJECTS = [
     tag: "Real-time PM Platform · MERN",
     image: projectCollabix,
     blurb:
-      "Full-stack Kanban with real-time task sync via Socket.io, JWT auth with token blacklisting, Redis caching, and three Groq LLM features — auto task gen, meeting-to-tasks, and project health summaries.",
-    stack: ["React", "Node.js", "MongoDB", "Redis", "Socket.io", "Groq LLM"],
+      "Kanban project management with real-time sync over project-scoped Socket.IO rooms, Redis cache-aside reads, JWT auth, and Groq-powered task generation, meeting-to-tasks and project health summaries.",
+    stack: ["React", "Node.js", "MongoDB", "Redis", "Socket.IO", "Groq LLM"],
     role: "Solo full-stack developer",
-    impact: "3 LLM-powered features shipped, live in production on Vercel",
+    impact: "Live updates without polling, with MongoDB fallback if Redis is down",
     link: "https://collabix-mu.vercel.app/",
     github: "https://github.com/Tripti213/collabix",
+    uses: ["JavaScript", "React", "Node.js", "Express.js", "REST APIs", "Socket.IO", "WebSockets", "MongoDB", "Redis"],
   },
   {
-    title: "Water Resource AI",
-    tag: "Hybrid GraphRAG · FastAPI · Gemini",
-    image: projectWater,
+    title: "GharBill",
+    tag: "Household Bills · Next.js",
+    image: projectGharbill,
     blurb:
-      "A hybrid RAG routing engine that sends deterministic queries to a Pandas layer for 100% tabular accuracy and drops LLM latency by 98% (1058ms → 17ms). Custom knowledge graph maps geospatial infrastructure.",
-    stack: ["FastAPI", "Pandas", "Gemini API", "Knowledge Graphs", "React"],
-    role: "AI/backend engineer",
-    impact: "98% latency drop on tabular queries (1058ms → 17ms)",
-    link: null,
-    github: "https://github.com/Tripti213/rag_gis",
-  },
-  {
-    title: "QMedix",
-    tag: "Medical Queue Management · Supabase",
-    image: projectQmedix,
-    blurb:
-      "Digitizes hospital waiting rooms. Real-time token tracking, cross-origin role-based auth (Patients / Doctors / Staff) via Supabase + JWT cookies, and live consultation progress remote monitoring.",
-    stack: ["React", "Node.js", "Supabase", "Tailwind", "Vercel"],
+      "Parents upload a bill and their children review, approve or question it. Gemini reads the bill fields, simple arithmetic flags unusual amounts, and live events keep both sides in sync. Payments are sandbox only.",
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Drizzle", "Gemini API"],
     role: "Full-stack developer",
-    impact: "3 role-based dashboards, real-time queue sync, live on Vercel",
-    link: "https://qmedix-iota.vercel.app/",
-    github: "https://github.com/Tripti213/QMedix-fe",
+    impact: "AI-read bills that a person checks before they are sent",
+    link: "https://gharbill.vercel.app/",
+    github: "https://github.com/Tripti213/GharBill",
+    uses: ["TypeScript", "React", "Next.js", "Tailwind CSS", "CSS", "PostgreSQL", "Supabase", "Gemini API", "Vercel"],
+  },
+  {
+    title: "Research Copilot",
+    tag: "RAG Research Assistant · pgvector",
+    image: projectCopilot,
+    blurb:
+      "Answers questions across published papers and internal lab documents with numbered citations, combining MiniLM vector search, keyword matching and a biomedical knowledge graph in PostgreSQL.",
+    stack: ["React", "Node.js", "Express", "PostgreSQL", "pgvector", "Transformers.js"],
+    role: "Full-stack developer",
+    impact: "Cited answers from hybrid retrieval",
+    link: "https://research-copilot-chi.vercel.app/",
+    github: "https://github.com/Tripti213/research-copilot",
+    uses: ["JavaScript", "React", "Node.js", "Express.js", "PostgreSQL", "pgvector", "RAG", "Knowledge Graphs"],
   },
 ];
 
 const SKILLS = [
   {
-    group: "AI / ML",
-    items: [
-      { name: "RAG & Hybrid RAG", level: 78 },
-      { name: "Knowledge Graphs", level: 70 },
-      { name: "LLM Apps", level: 80 },
-      { name: "Embeddings", level: 78 },
-      { name: "Vector DBs", level: 70 },
-      { name: "Gemini API", level: 85 },
-    ],
+    group: "Languages",
+    items: ["C++", "Java", "Python", "C", "JavaScript", "TypeScript", "SQL"],
   },
   {
     group: "Backend",
-    items: [
-      { name: "Node.js", level: 80 },
-      { name: "Express", level: 74 },
-      { name: "FastAPI", level: 80 },
-      { name: "REST APIs", level: 85 },
-      { name: "JWT Auth", level: 78 },
-    ],
+    items: ["Node.js", "Express.js", "REST APIs", "Socket.IO", "WebSockets"],
   },
   {
     group: "Frontend",
-    items: [
-      { name: "React", level: 85 },
-      { name: "React Native", level: 68 },
-      { name: "Tailwind CSS", level: 81 },
-    ],
+    items: ["React", "Next.js", "Tailwind CSS", "HTML", "CSS"],
   },
   {
     group: "Data",
-    items: [
-      { name: "PostgreSQL", level: 80 },
-      { name: "Supabase", level: 82 },
-      { name: "MongoDB", level: 85 },
-      { name: "Redis", level: 75 },
-      { name: "Pandas", level: 85 },
-      { name: "NumPy", level: 88 },
-    ],
+    items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "Supabase", "pgvector"],
   },
   {
-    group: "Languages",
-    items: [
-      { name: "C++", level: 90 },
-      { name: "C", level: 95 },
-      { name: "Java", level: 85 },
-      { name: "Python", level: 82 },
-    ],
+    group: "AI / Tools",
+    items: ["RAG", "Knowledge Graphs", "Gemini API", "Git", "GitHub", "Postman", "Vercel", "Render"],
   },
   {
     group: "Core CS",
-    items: [
-      { name: "DSA", level: 82 },
-      { name: "OOP", level: 90 },
-      { name: "DBMS", level: 85 },
-      { name: "OS", level: 78 },
-      { name: "CP", level: 72 },
-    ],
+    items: ["DSA", "Complexity Analysis", "OOP", "DBMS", "OS"],
   },
 ];
 
 const ACHIEVEMENTS = [
   {
-    title: "400+ DSA Problems",
-    desc: "Consistently solved over 400 Data Structures and Algorithms problems across all platforms.",
-    icon: "star"
+    title: "ICPC AlgoQueen 2026",
+    desc: "Ranked 93 in the College Category.",
+    icon: "trophy",
+  },
+  {
+    title: "Odoo Hackathon 2026 Finalist",
+    desc: "Among the top 857 teams from 20,000+ registrations.",
+    icon: "award",
   },
   {
     title: "Top 3 at HackIIITV",
-    desc: "Secured a top 3 position in the HackIIITV Hackathon by building an innovative solution under strict deadlines.",
-    icon: "trophy"
+    desc: "Placed in the top 3 of the AI/ML domain with a Crop Disease Detection project.",
+    icon: "trophy",
   },
   {
-    title: "Top 20 Ideathon Finalist",
-    desc: "Selected among the top 20 finalists in the IIITV Ideathon, demonstrating strong product ideation and presentation.",
-    icon: "medal"
+    title: "Top 20 at IIITV Ideathon",
+    desc: "Selected in the top 20 for the Piezotiles idea.",
+    icon: "medal",
+  },
+  {
+    title: "GSSoC 2025",
+    desc: "Open-source contributor in GirlScript Summer of Code.",
+    icon: "star",
+  },
+  {
+    title: "SSoC 2025",
+    desc: "Open-source contributor in SSoC.",
+    icon: "star",
   },
 ];
 
 const EXPERIENCE = [
   { role: "Design Co-lead", org: "Finance & Consulting Club, IIIT Vadodara", period: "2025 – 2026" },
-  { role: "Technical Volunteer", org: "Microsoft Learn Student Ambassadors (MLSA), IIITV", period: "Current" },
+  { role: "Technical Volunteer", org: "Microsoft Learn Student Ambassadors (MLSA), IIITV", period: "2024 – 2025" },
   { role: "Class Representative", org: "CS Batch of 2028, IIIT Vadodara", period: "Current" },
-  { role: "B.Tech, Computer Science", org: "IIIT Vadodara · CPI 8.41", period: "2024 – 2028" },
+  { role: "B.Tech, Computer Science", org: "IIIT Vadodara · CPI 8.65", period: "2024 – 2028" },
 ];
 
 function Section({ id, children, className = "" }: { id: string; children: ReactNode; className?: string }) {
@@ -215,7 +213,7 @@ function LocalTime() {
   }, []);
 
   return (
-    <div className="fixed left-6 top-6 z-50 hidden items-center gap-2 rounded-full border border-white/10 bg-[#0b1020]/70 px-4 py-2 backdrop-blur-xl md:flex">
+    <div className="fixed left-6 top-6 z-50 hidden items-center gap-2 rounded-full border border-white/10 bg-[#0b1020]/70 px-4 py-2 backdrop-blur-xl xl:flex">
       <span className="relative flex h-1.5 w-1.5">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-75" />
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
@@ -245,16 +243,16 @@ function Nav() {
   }, []);
 
   return (
-    <header className="fixed top-6 left-1/2 z-50 -translate-x-1/2">
-      <nav className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0b1020]/70 px-2 py-2 backdrop-blur-xl">
-        <a href="#top" className="ml-2 mr-3 font-display text-lg text-white">
+    <header className="fixed top-6 left-1/2 z-50 w-max -translate-x-1/2">
+      <nav className="flex items-center rounded-full border border-white/10 bg-[#0b1020]/70 px-1 py-1 sm:gap-1 sm:px-2 sm:py-2 backdrop-blur-xl">
+        <a href="#top" className="ml-2 mr-3 hidden font-display text-lg text-white sm:block">
           T<span className="text-[#4ade80]">.</span>
         </a>
         {NAV.map((n) => (
           <a
             key={n.id}
             href={`#${n.id}`}
-            className={`relative rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-widest transition-colors ${active === n.id ? "text-[#0b1020]" : "text-slate-400 hover:text-white"
+            className={`relative rounded-full px-1.5 py-2.5 text-[10px] font-semibold uppercase transition-colors sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-widest ${active === n.id ? "text-[#0b1020]" : "text-slate-400 hover:text-white"
               }`}
           >
             {active === n.id && (
@@ -271,7 +269,7 @@ function Nav() {
           href={LINKS.resume}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-1 mr-1 rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-slate-400 transition-colors hover:border-[#4ade80] hover:text-white"
+          className="rounded-full border border-white/15 px-2 py-2.5 text-[10px] font-semibold uppercase text-slate-400 sm:ml-1 sm:mr-1 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-widest transition-colors hover:border-[#4ade80] hover:text-white"
         >
           Resume
         </a>
@@ -281,79 +279,90 @@ function Nav() {
 }
 
 function Hero() {
+  const profiles = [
+    { href: LINKS.github, label: "GitHub", Icon: Si.SiGithub },
+    { href: LINKS.linkedin, label: "LinkedIn", Icon: FaLinkedin },
+    { href: LINKS.leetcode, label: "LeetCode", Icon: Si.SiLeetcode },
+  ];
+  const line =
+    "rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#4ade80] hover:text-[#4ade80]";
+
   return (
-    <Section id="top" className="relative overflow-hidden pt-40 md:pt-48">
+    <Section id="top" className="overflow-hidden pt-32 md:pt-40">
+      {/* The 3D object, placed and sized as in the original hero */}
       <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
         <div className="h-[560px] w-[560px] opacity-80 md:h-[720px] md:w-[720px]">
           <HeroShape />
         </div>
       </div>
 
-      <div className="relative z-10 grid grid-cols-12 items-center gap-8">
-        <div className="col-span-12 lg:col-span-7">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-8 inline-flex items-center gap-3 rounded-full border border-[#4ade80]/30 bg-[#4ade80]/5 px-4 py-1.5"
-          >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.4em] text-[#4ade80]">
-              IIIT Vadodara · Available 2026
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.9 }}
-            className="font-display text-6xl leading-[1.05] text-white md:text-6xl lg:text-7xl"
-          >
-            TRIPTI <span className="text-[#4ade80]">GUPTA</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="mt-8 max-w-lg text-lg font-light leading-relaxed text-slate-400 md:text-xl"
-          >
-            Crafting AI-native full-stack systems — hybrid RAG engines, knowledge graphs, and real-time collaborative interfaces.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-            className="mt-12 flex flex-wrap items-center gap-4"
-          >
-            <a href="#work" className="group inline-flex items-center gap-3 rounded-full bg-[#a78bfa] px-7 py-3.5 text-sm font-semibold text-[#0b1020] transition-transform hover:scale-[1.03]">
-              View work
-              <span className="transition-transform group-hover:translate-x-1">→</span>
-            </a>
-            <a href="#contact" className="rounded-full border border-white/15 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#4ade80] hover:text-[#4ade80]">
-              Get in touch
-            </a>
-          </motion.div>
-        </div>
-
+      <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.4, duration: 1 }}
-          className="col-span-12 flex justify-end lg:col-span-5"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
         >
-          <div className="flex flex-col items-center gap-4">
-            <div className="relative">
-              <div className="absolute -inset-8 rounded-3xl bg-[#a78bfa]/20 blur-3xl" />
-              <div className="relative aspect-[4/5] w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#1a1a3e] shadow-[0_30px_80px_-20px_rgba(167,139,250,0.4)] md:w-80 lg:w-96">
-                <img src={triptiPhoto} alt="Tripti Gupta" className="h-full w-full object-cover" />
-              </div>
-            </div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-[#4ade80]">CS · 2024–2028</p>
+          <p className="mb-8 inline-flex items-center gap-3 rounded-2xl border border-[#4ade80]/30 bg-[#4ade80]/5 px-4 py-2 text-sm text-[#4ade80]">
+            <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-[#4ade80]" />
+            Seeking Summer 2027 software engineering internships
+          </p>
+          <h1 className="font-display text-5xl leading-[1.05] text-white sm:text-6xl lg:text-7xl">
+            TRIPTI <span className="text-[#4ade80]">GUPTA</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-2xl font-medium leading-snug text-white md:text-3xl">
+            Building thoughtful software, from real-time collaborative products to AI-powered
+            applications.
+          </p>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-slate-400">
+            Computer Science undergraduate at IIIT Vadodara, working across full-stack
+            applications, backend systems and AI-powered products.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#work"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#a78bfa] px-6 py-3 text-sm font-semibold text-[#0b1020] transition-transform hover:scale-[1.03]"
+            >
+              View projects
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </a>
+            <a href="#contact" className={line}>
+              Contact me
+            </a>
+            <a href={LINKS.resume} download className={`inline-flex items-center gap-2 ${line}`}>
+              <Download size={16} /> Download resume
+            </a>
+          </div>
+          <div className="mt-6 flex gap-2">
+            {profiles.map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex h-11 w-11 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <Icon size={19} />
+              </a>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Arched photo with a hairline outline */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.2, duration: 0.9 }}
+          className="relative mx-auto w-full max-w-[18rem] sm:max-w-sm"
+        >
+          <div className="rounded-t-full rounded-b-3xl border border-[#a78bfa]/50 p-2">
+            <img
+              src={triptiPhoto}
+              alt="Tripti Gupta"
+              width={960}
+              height={1051}
+              className="h-auto w-full rounded-t-full rounded-b-2xl"
+            />
           </div>
         </motion.div>
       </div>
@@ -416,50 +425,132 @@ function About() {
   );
 }
 
+const LOGOS: Record<string, [IconType, string]> = {
+  "C++": [Si.SiCplusplus, "#659ad2"],
+  Java: [FaJava, "#f89820"],
+  Python: [Si.SiPython, "#6ba6d9"],
+  JavaScript: [Si.SiJavascript, "#f7df1e"],
+  TypeScript: [Si.SiTypescript, "#62a0e8"],
+  "Node.js": [Si.SiNodedotjs, "#8cc84b"],
+  "Express.js": [Si.SiExpress, "#e8eaf6"],
+  "Socket.IO": [Si.SiSocketdotio, "#e8eaf6"],
+  React: [Si.SiReact, "#61dafb"],
+  "Next.js": [Si.SiNextdotjs, "#f4f4f8"],
+  "Tailwind CSS": [Si.SiTailwindcss, "#38bdf8"],
+  HTML: [Si.SiHtml5, "#f06529"],
+  CSS: [Si.SiCss, "#b085e0"],
+  PostgreSQL: [Si.SiPostgresql, "#7ea8d6"],
+  MongoDB: [Si.SiMongodb, "#6cc24a"],
+  MySQL: [Si.SiMysql, "#4fb3d9"],
+  Redis: [Si.SiRedis, "#ff6b63"],
+  Supabase: [Si.SiSupabase, "#3ecf8e"],
+  "Gemini API": [Si.SiGooglegemini, "#8ea2ff"],
+  Git: [Si.SiGit, "#f4764f"],
+  GitHub: [Si.SiGithub, "#f4f4f8"],
+  Postman: [Si.SiPostman, "#ff7a45"],
+  Vercel: [Si.SiVercel, "#f4f4f8"],
+  Render: [Si.SiRender, "#e8eaf6"],
+};
+
+const GROUP_ICONS = [Braces, Server, Monitor, Database, Sparkles, Cpu];
+
 function Skills() {
+  const [project, setProject] = useState<string | null>(null);
+  const [skill, setSkill] = useState<string | null>(null);
+
+  const usedIn = (name: string) => PROJECTS.filter((p) => p.uses.includes(name));
+  const shown = skill ? usedIn(skill).map((p) => p.title) : project ? [project] : [];
+  const active = Boolean(skill || project);
+  const related = (name: string) => name === skill || usedIn(name).some((p) => shown.includes(p.title));
+  const context = skill
+    ? shown.length
+      ? `${skill} is used in ${shown.join(", ")}. Highlighted: technologies used alongside it.`
+      : `${skill} is part of my toolkit, outside the three featured projects.`
+    : project
+      ? `Highlighted: what ${project} is built with.`
+      : "Hover or tap a technology, or pick a project, to see how they connect.";
+
   return (
-    <Section id="skills" className="relative">
-      <FloatingIcons />
-      <div className="relative mb-12 flex items-center gap-4">
-        <span className="font-mono text-sm text-[#4ade80]">// Stack</span>
-        <div className="h-px flex-1 bg-white/10" />
-        <span className="font-mono text-xs uppercase tracking-[0.4em] text-slate-500">02 · Toolkit</span>
+    <Section id="skills">
+      <span className="mb-4 block font-mono text-xs uppercase tracking-[0.4em] text-[#a78bfa]">
+        02 · Toolkit
+      </span>
+
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <h2 className="font-display text-4xl font-bold uppercase leading-tight text-white md:text-5xl">
+          A connected <span className="text-[#4ade80]">toolkit</span>
+        </h2>
+        <div className="flex flex-wrap gap-2">
+          {PROJECTS.map((p) => (
+            <button
+              key={p.title}
+              type="button"
+              aria-pressed={project === p.title}
+              onClick={() => {
+                setSkill(null);
+                setProject(project === p.title ? null : p.title);
+              }}
+              className={`min-h-11 rounded-full border px-5 text-sm font-semibold transition-colors ${
+                project === p.title
+                  ? "border-[#a78bfa] bg-[#a78bfa] text-[#0b1020]"
+                  : "border-white/15 text-white hover:border-[#a78bfa]"
+              }`}
+            >
+              {p.title}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="relative grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {SKILLS.map((s, i) => (
-          <motion.div
-            key={s.group}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.06 }}
-            className="group flex h-full flex-col rounded-2xl border border-white/10 bg-[#1a1a3e]/70 p-8 backdrop-blur-sm transition-colors hover:border-[#a78bfa]/50"
-          >
-            <div className="mb-6 flex items-center justify-between">
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-slate-500">0{i + 1}</span>
-              <h4 className="font-display text-lg font-bold uppercase tracking-wider text-white">{s.group}</h4>
+
+      <p aria-live="polite" className="mt-6 min-h-12 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-400">
+        {context}
+      </p>
+
+      <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {SKILLS.map((group, i) => {
+          const GroupIcon = GROUP_ICONS[i];
+          return (
+            <div
+              key={group.group}
+              className="rounded-2xl border border-white/10 bg-[#1a1a3e]/70 p-6 transition-colors hover:border-[#a78bfa]/50"
+            >
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-slate-500">0{i + 1}</span>
+                <h4 className="flex items-center gap-3 font-display text-lg font-bold uppercase tracking-wider text-white">
+                  {group.group}
+                  <GroupIcon size={18} className="text-[#a78bfa]" />
+                </h4>
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((name) => {
+                  const [Logo, color] = LOGOS[name] ?? [null, "#a78bfa"];
+                  const on = active && related(name);
+                  return (
+                    <li key={name}>
+                      <button
+                        type="button"
+                        onPointerEnter={(e) => e.pointerType === "mouse" && setSkill(name)}
+                        onPointerLeave={(e) => e.pointerType === "mouse" && setSkill(null)}
+                        onFocus={() => setSkill(name)}
+                        onBlur={() => setSkill(null)}
+                        className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-sm text-slate-200 transition-all hover:-translate-y-0.5 ${
+                          on ? "border-[#a78bfa] bg-[#a78bfa]/20" : "border-white/10"
+                        } ${active && !on ? "opacity-40" : ""}`}
+                      >
+                        {Logo ? (
+                          <Logo aria-hidden style={{ color }} />
+                        ) : (
+                          <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: color }} />
+                        )}
+                        {name}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-            <ul className="space-y-4">
-              {s.items.map((it) => (
-                <li key={it.name}>
-                  <div className="mb-1.5 flex items-center justify-between text-sm">
-                    <span className="text-slate-300 transition-colors group-hover:text-white">{it.name}</span>
-                    <span className="font-mono text-[10px] text-slate-500">{it.level}%</span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${it.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, ease: "easeOut" }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#a78bfa] to-[#4ade80]"
-                    />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        ))}
+          );
+        })}
       </div>
     </Section>
   );
@@ -593,18 +684,8 @@ function Work() {
 
 function CodingStats() {
   const stats = {
-    leetcode: {
-      rating: "1,721",
-      rank: "Top 12.29%",
-      contestCount: "11 Contests",
-      color: "#ffa116",
-    },
-    codechef: {
-      rating: "1,540 (2★)",
-      rank: "21678",
-      contestCount: "9 Contests",
-      color: "#4ade80",
-    },
+    leetcode: { rating: "1823+" },
+    codechef: { rating: "1640", stars: "3★" },
   };
 
   return (
@@ -622,22 +703,13 @@ function CodingStats() {
           <div>
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">LeetCode</span>
-              <span className="rounded-full bg-[#ffa116]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#ffa116]">
-                {stats.leetcode.contestCount}
-              </span>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-4">
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">Global Rating</p>
+                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">Contest Rating</p>
                 <p className="mt-1 font-display text-2xl font-bold text-white transition-colors group-hover:text-[#ffa116]">
                   {stats.leetcode.rating}
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">Global Rank</p>
-                <p className="mt-1 font-display text-2xl font-bold text-slate-300">
-                  {stats.leetcode.rank}
                 </p>
               </div>
             </div>
@@ -678,9 +750,6 @@ function CodingStats() {
           <div>
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">CodeChef</span>
-              <span className="rounded-full bg-[#4ade80]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#4ade80]">
-                {stats.codechef.contestCount}
-              </span>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-4">
@@ -691,9 +760,9 @@ function CodingStats() {
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">Global Rank</p>
+                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">Stars</p>
                 <p className="mt-1 font-display text-2xl font-bold text-slate-300">
-                  {stats.codechef.rank}
+                  {stats.codechef.stars}
                 </p>
               </div>
             </div>
@@ -749,7 +818,7 @@ function Beyond() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.05 }}
-              className={`group relative p-8 sm:p-10 transition-colors hover:bg-[#1a1a3e]/20 ${i !== ACHIEVEMENTS.length - 1 ? "border-b border-white/10 md:border-b-0 md:border-r" : ""
+              className={`group relative border-b border-white/10 p-8 transition-colors hover:bg-[#1a1a3e]/20 sm:p-10 ${i % 3 !== 2 ? "md:border-r" : ""
                 }`}
             >
               {/* Theme-native gradient icon */}
