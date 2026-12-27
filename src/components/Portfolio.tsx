@@ -213,7 +213,7 @@ function LocalTime() {
   }, []);
 
   return (
-    <div className="fixed left-6 top-6 z-50 hidden items-center gap-2 rounded-full border border-white/10 bg-[#0b1020]/70 px-4 py-2 backdrop-blur-xl md:flex">
+    <div className="fixed left-6 top-6 z-50 hidden items-center gap-2 rounded-full border border-white/10 bg-[#0b1020]/70 px-4 py-2 backdrop-blur-xl xl:flex">
       <span className="relative flex h-1.5 w-1.5">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-75" />
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
@@ -243,16 +243,16 @@ function Nav() {
   }, []);
 
   return (
-    <header className="fixed top-6 left-1/2 z-50 -translate-x-1/2">
-      <nav className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0b1020]/70 px-2 py-2 backdrop-blur-xl">
-        <a href="#top" className="ml-2 mr-3 font-display text-lg text-white">
+    <header className="fixed top-6 left-1/2 z-50 w-max -translate-x-1/2">
+      <nav className="flex items-center rounded-full border border-white/10 bg-[#0b1020]/70 px-1 py-1 sm:gap-1 sm:px-2 sm:py-2 backdrop-blur-xl">
+        <a href="#top" className="ml-2 mr-3 hidden font-display text-lg text-white sm:block">
           T<span className="text-[#4ade80]">.</span>
         </a>
         {NAV.map((n) => (
           <a
             key={n.id}
             href={`#${n.id}`}
-            className={`relative rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-widest transition-colors ${active === n.id ? "text-[#0b1020]" : "text-slate-400 hover:text-white"
+            className={`relative rounded-full px-1.5 py-2.5 text-[10px] font-semibold uppercase transition-colors sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-widest ${active === n.id ? "text-[#0b1020]" : "text-slate-400 hover:text-white"
               }`}
           >
             {active === n.id && (
@@ -269,7 +269,7 @@ function Nav() {
           href={LINKS.resume}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-1 mr-1 rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-slate-400 transition-colors hover:border-[#4ade80] hover:text-white"
+          className="rounded-full border border-white/15 px-2 py-2.5 text-[10px] font-semibold uppercase text-slate-400 sm:ml-1 sm:mr-1 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-widest transition-colors hover:border-[#4ade80] hover:text-white"
         >
           Resume
         </a>
@@ -472,11 +472,9 @@ function Skills() {
 
   return (
     <Section id="skills">
-      <div className="mb-12 flex items-center gap-4">
-        <span className="font-mono text-sm text-[#4ade80]">// Stack</span>
-        <div className="h-px flex-1 bg-white/10" />
-        <span className="font-mono text-xs uppercase tracking-[0.4em] text-slate-500">02 · Toolkit</span>
-      </div>
+      <span className="mb-4 block font-mono text-xs uppercase tracking-[0.4em] text-[#a78bfa]">
+        02 · Toolkit
+      </span>
 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <h2 className="font-display text-4xl font-bold uppercase leading-tight text-white md:text-5xl">
