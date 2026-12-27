@@ -11,7 +11,6 @@ import {
   Medal,
   ArrowRight,
   Download,
-  Zap,
   Braces,
   Server,
   Monitor,
@@ -22,6 +21,7 @@ import {
 import type { IconType } from "react-icons";
 import { FaJava, FaLinkedin } from "react-icons/fa";
 import * as Si from "react-icons/si";
+import HeroShape from "@/components/HeroShape";
 import LaptopMockup from "@/components/LaptopMockup";
 
 const BADGE_ICONS = { award: Award, star: Star, trophy: Trophy, medal: Medal };
@@ -288,8 +288,15 @@ function Hero() {
     "rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#4ade80] hover:text-[#4ade80]";
 
   return (
-    <Section id="top" className="pt-32 md:pt-40">
-      <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+    <Section id="top" className="overflow-hidden pt-32 md:pt-40">
+      {/* The 3D object, placed and sized as in the original hero */}
+      <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+        <div className="h-[560px] w-[560px] opacity-80 md:h-[720px] md:w-[720px]">
+          <HeroShape />
+        </div>
+      </div>
+
+      <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -341,7 +348,7 @@ function Hero() {
           </div>
         </motion.div>
 
-        {/* Arched photo with a hairline outline and two small stat cards */}
+        {/* Arched photo with a hairline outline */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -357,21 +364,6 @@ function Hero() {
               className="h-auto w-full rounded-t-full rounded-b-2xl"
             />
           </div>
-          {[
-            { Icon: Trophy, value: "Rank 93", text: "ICPC AlgoQueen 2026", pos: "bottom-16 -left-4 sm:-left-14" },
-            { Icon: Zap, value: "1823", text: "LeetCode contest rating", pos: "-bottom-5 -right-4 sm:-right-12" },
-          ].map(({ Icon, value, text, pos }) => (
-            <div
-              key={value}
-              className={`absolute hidden items-center gap-3 rounded-2xl border border-white/10 bg-[#0b1020]/90 px-4 py-2.5 backdrop-blur sm:flex ${pos}`}
-            >
-              <Icon size={18} className="text-[#4ade80]" />
-              <span className="text-xs text-slate-400">
-                <strong className="block text-sm text-white">{value}</strong>
-                {text}
-              </span>
-            </div>
-          ))}
         </motion.div>
       </div>
     </Section>
