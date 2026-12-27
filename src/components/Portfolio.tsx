@@ -1,9 +1,9 @@
 import { useState, useEffect, type ReactNode, type FormEvent } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import triptiPhoto from "@/assets/tripti.jpg";
-import projectWater from "@/assets/project-water.png";
+import projectGharbill from "@/assets/project-gharbill.webp";
+import projectCopilot from "@/assets/project-research-copilot.webp";
 import projectCollabix from "@/assets/project-collabix.png";
-import projectQmedix from "@/assets/project-qmedix.png";
 import HeroShape from "@/components/HeroShape";
 import FloatingIcons from "@/components/FloatingIcons";
 import { Award, Star, Trophy, Medal } from "lucide-react";
@@ -36,124 +36,104 @@ const PROJECTS = [
     tag: "Real-time PM Platform · MERN",
     image: projectCollabix,
     blurb:
-      "Full-stack Kanban with real-time task sync via Socket.io, JWT auth with token blacklisting, Redis caching, and three Groq LLM features — auto task gen, meeting-to-tasks, and project health summaries.",
-    stack: ["React", "Node.js", "MongoDB", "Redis", "Socket.io", "Groq LLM"],
+      "Kanban project management with real-time sync over project-scoped Socket.IO rooms, Redis cache-aside reads, JWT auth, and Groq-powered task generation, meeting-to-tasks and project health summaries.",
+    stack: ["React", "Node.js", "MongoDB", "Redis", "Socket.IO", "Groq LLM"],
     role: "Solo full-stack developer",
-    impact: "3 LLM-powered features shipped, live in production on Vercel",
+    impact: "Live updates without polling, with MongoDB fallback if Redis is down",
     link: "https://collabix-mu.vercel.app/",
     github: "https://github.com/Tripti213/collabix",
   },
   {
-    title: "Water Resource AI",
-    tag: "Hybrid GraphRAG · FastAPI · Gemini",
-    image: projectWater,
+    title: "GharBill",
+    tag: "Household Bills · Next.js",
+    image: projectGharbill,
     blurb:
-      "A hybrid RAG routing engine that sends deterministic queries to a Pandas layer for 100% tabular accuracy and drops LLM latency by 98% (1058ms → 17ms). Custom knowledge graph maps geospatial infrastructure.",
-    stack: ["FastAPI", "Pandas", "Gemini API", "Knowledge Graphs", "React"],
-    role: "AI/backend engineer",
-    impact: "98% latency drop on tabular queries (1058ms → 17ms)",
-    link: null,
-    github: "https://github.com/Tripti213/rag_gis",
+      "Parents upload a bill and their children review, approve or question it. Gemini reads the bill fields, simple arithmetic flags unusual amounts, and live events keep both sides in sync. Payments are sandbox only.",
+    stack: ["Next.js", "React", "TypeScript", "PostgreSQL", "Drizzle", "Gemini API"],
+    role: "Full-stack developer",
+    impact: "AI-read bills that a person checks before they are sent",
+    link: "https://gharbill.vercel.app/",
+    github: "https://github.com/Tripti213/GharBill",
   },
   {
-    title: "QMedix",
-    tag: "Medical Queue Management · Supabase",
-    image: projectQmedix,
+    title: "Research Copilot",
+    tag: "RAG Research Assistant · pgvector",
+    image: projectCopilot,
     blurb:
-      "Digitizes hospital waiting rooms. Real-time token tracking, cross-origin role-based auth (Patients / Doctors / Staff) via Supabase + JWT cookies, and live consultation progress remote monitoring.",
-    stack: ["React", "Node.js", "Supabase", "Tailwind", "Vercel"],
+      "Answers questions across published papers and internal lab documents with numbered citations, combining MiniLM vector search, keyword matching and a biomedical knowledge graph in PostgreSQL.",
+    stack: ["React", "Node.js", "Express", "PostgreSQL", "pgvector", "Transformers.js"],
     role: "Full-stack developer",
-    impact: "3 role-based dashboards, real-time queue sync, live on Vercel",
-    link: "https://qmedix-iota.vercel.app/",
-    github: "https://github.com/Tripti213/QMedix-fe",
+    impact: "Cited answers from hybrid retrieval",
+    link: "https://research-copilot-chi.vercel.app/",
+    github: "https://github.com/Tripti213/research-copilot",
   },
 ];
 
 const SKILLS = [
   {
-    group: "AI / ML",
-    items: [
-      { name: "RAG & Hybrid RAG", level: 78 },
-      { name: "Knowledge Graphs", level: 70 },
-      { name: "LLM Apps", level: 80 },
-      { name: "Embeddings", level: 78 },
-      { name: "Vector DBs", level: 70 },
-      { name: "Gemini API", level: 85 },
-    ],
+    group: "Languages",
+    items: ["C++", "Java", "Python", "C", "JavaScript", "TypeScript", "SQL"],
   },
   {
     group: "Backend",
-    items: [
-      { name: "Node.js", level: 80 },
-      { name: "Express", level: 74 },
-      { name: "FastAPI", level: 80 },
-      { name: "REST APIs", level: 85 },
-      { name: "JWT Auth", level: 78 },
-    ],
+    items: ["Node.js", "Express.js", "REST APIs", "Socket.IO", "WebSockets"],
   },
   {
     group: "Frontend",
-    items: [
-      { name: "React", level: 85 },
-      { name: "React Native", level: 68 },
-      { name: "Tailwind CSS", level: 81 },
-    ],
+    items: ["React", "Next.js", "Tailwind CSS", "HTML", "CSS"],
   },
   {
     group: "Data",
-    items: [
-      { name: "PostgreSQL", level: 80 },
-      { name: "Supabase", level: 82 },
-      { name: "MongoDB", level: 85 },
-      { name: "Redis", level: 75 },
-      { name: "Pandas", level: 85 },
-      { name: "NumPy", level: 88 },
-    ],
+    items: ["PostgreSQL", "MongoDB", "MySQL", "Redis", "Supabase", "pgvector"],
   },
   {
-    group: "Languages",
-    items: [
-      { name: "C++", level: 90 },
-      { name: "C", level: 95 },
-      { name: "Java", level: 85 },
-      { name: "Python", level: 82 },
-    ],
+    group: "AI / Tools",
+    items: ["RAG", "Knowledge Graphs", "Gemini API", "Git", "GitHub", "Postman", "Vercel", "Render"],
   },
   {
     group: "Core CS",
-    items: [
-      { name: "DSA", level: 82 },
-      { name: "OOP", level: 90 },
-      { name: "DBMS", level: 85 },
-      { name: "OS", level: 78 },
-      { name: "CP", level: 72 },
-    ],
+    items: ["DSA", "Complexity Analysis", "OOP", "DBMS", "OS"],
   },
 ];
 
 const ACHIEVEMENTS = [
   {
-    title: "400+ DSA Problems",
-    desc: "Consistently solved over 400 Data Structures and Algorithms problems across all platforms.",
-    icon: "star"
+    title: "ICPC AlgoQueen 2026",
+    desc: "Ranked 93 in the College Category.",
+    icon: "trophy",
+  },
+  {
+    title: "Odoo Hackathon 2026 Finalist",
+    desc: "Among the top 857 teams from 20,000+ registrations.",
+    icon: "award",
   },
   {
     title: "Top 3 at HackIIITV",
-    desc: "Secured a top 3 position in the HackIIITV Hackathon by building an innovative solution under strict deadlines.",
-    icon: "trophy"
+    desc: "Placed in the top 3 of the AI/ML domain with a Crop Disease Detection project.",
+    icon: "trophy",
   },
   {
-    title: "Top 20 Ideathon Finalist",
-    desc: "Selected among the top 20 finalists in the IIITV Ideathon, demonstrating strong product ideation and presentation.",
-    icon: "medal"
+    title: "Top 20 at IIITV Ideathon",
+    desc: "Selected in the top 20 for the Piezotiles idea.",
+    icon: "medal",
+  },
+  {
+    title: "GSSoC 2025",
+    desc: "Open-source contributor in GirlScript Summer of Code.",
+    icon: "star",
+  },
+  {
+    title: "SSoC 2025",
+    desc: "Open-source contributor in SSoC.",
+    icon: "star",
   },
 ];
 
 const EXPERIENCE = [
   { role: "Design Co-lead", org: "Finance & Consulting Club, IIIT Vadodara", period: "2025 – 2026" },
-  { role: "Technical Volunteer", org: "Microsoft Learn Student Ambassadors (MLSA), IIITV", period: "Current" },
+  { role: "Technical Volunteer", org: "Microsoft Learn Student Ambassadors (MLSA), IIITV", period: "2024 – 2025" },
   { role: "Class Representative", org: "CS Batch of 2028, IIIT Vadodara", period: "Current" },
-  { role: "B.Tech, Computer Science", org: "IIIT Vadodara · CPI 8.41", period: "2024 – 2028" },
+  { role: "B.Tech, Computer Science", org: "IIIT Vadodara · CPI 8.65", period: "2024 – 2028" },
 ];
 
 function Section({ id, children, className = "" }: { id: string; children: ReactNode; className?: string }) {
@@ -302,7 +282,7 @@ function Hero() {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#4ade80]" />
             </span>
             <span className="font-mono text-[10px] uppercase tracking-[0.4em] text-[#4ade80]">
-              IIIT Vadodara · Available 2026
+              IIIT Vadodara · Summer 2027 internships
             </span>
           </motion.div>
 
@@ -439,22 +419,10 @@ function Skills() {
               <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-slate-500">0{i + 1}</span>
               <h4 className="font-display text-lg font-bold uppercase tracking-wider text-white">{s.group}</h4>
             </div>
-            <ul className="space-y-4">
-              {s.items.map((it) => (
-                <li key={it.name}>
-                  <div className="mb-1.5 flex items-center justify-between text-sm">
-                    <span className="text-slate-300 transition-colors group-hover:text-white">{it.name}</span>
-                    <span className="font-mono text-[10px] text-slate-500">{it.level}%</span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/5">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${it.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, ease: "easeOut" }}
-                      className="h-full rounded-full bg-gradient-to-r from-[#a78bfa] to-[#4ade80]"
-                    />
-                  </div>
+            <ul className="flex flex-wrap gap-x-5 gap-y-3">
+              {s.items.map((name) => (
+                <li key={name} className="text-sm text-slate-300 transition-colors group-hover:text-white">
+                  {name}
                 </li>
               ))}
             </ul>
@@ -593,18 +561,8 @@ function Work() {
 
 function CodingStats() {
   const stats = {
-    leetcode: {
-      rating: "1,721",
-      rank: "Top 12.29%",
-      contestCount: "11 Contests",
-      color: "#ffa116",
-    },
-    codechef: {
-      rating: "1,540 (2★)",
-      rank: "21678",
-      contestCount: "9 Contests",
-      color: "#4ade80",
-    },
+    leetcode: { rating: "1823+" },
+    codechef: { rating: "1640", stars: "3★" },
   };
 
   return (
@@ -622,22 +580,13 @@ function CodingStats() {
           <div>
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">LeetCode</span>
-              <span className="rounded-full bg-[#ffa116]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#ffa116]">
-                {stats.leetcode.contestCount}
-              </span>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-4">
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">Global Rating</p>
+                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">Contest Rating</p>
                 <p className="mt-1 font-display text-2xl font-bold text-white transition-colors group-hover:text-[#ffa116]">
                   {stats.leetcode.rating}
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">Global Rank</p>
-                <p className="mt-1 font-display text-2xl font-bold text-slate-300">
-                  {stats.leetcode.rank}
                 </p>
               </div>
             </div>
@@ -678,9 +627,6 @@ function CodingStats() {
           <div>
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">CodeChef</span>
-              <span className="rounded-full bg-[#4ade80]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#4ade80]">
-                {stats.codechef.contestCount}
-              </span>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-4">
@@ -691,9 +637,9 @@ function CodingStats() {
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">Global Rank</p>
+                <p className="font-mono text-[9px] uppercase tracking-wider text-slate-500">Stars</p>
                 <p className="mt-1 font-display text-2xl font-bold text-slate-300">
-                  {stats.codechef.rank}
+                  {stats.codechef.stars}
                 </p>
               </div>
             </div>
@@ -749,7 +695,7 @@ function Beyond() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.05 }}
-              className={`group relative p-8 sm:p-10 transition-colors hover:bg-[#1a1a3e]/20 ${i !== ACHIEVEMENTS.length - 1 ? "border-b border-white/10 md:border-b-0 md:border-r" : ""
+              className={`group relative border-b border-white/10 p-8 transition-colors hover:bg-[#1a1a3e]/20 sm:p-10 ${i % 3 !== 2 ? "md:border-r" : ""
                 }`}
             >
               {/* Theme-native gradient icon */}
